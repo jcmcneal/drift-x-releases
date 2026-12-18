@@ -2,6 +2,12 @@
 
 An independent Android rowing game. Explore five landscapes, collect boat styles and follow a guided journey at your own pace.
 
+## Watch the trailer
+
+Turn on sound for a 40-second tour. Hear the landscapes and see how Adaptive Journey responds to a simulated heart rate.
+
+https://github.com/user-attachments/assets/50fe7c36-72b1-4a65-b826-755f3d0ac0fc
+
 **[Download Drift X for Android](https://github.com/jcmcneal/drift-x-releases/releases/latest/download/Drift-X.apk)** · [Release notes and checksums](https://github.com/jcmcneal/drift-x-releases/releases/latest)
 
 ## Getting started
