@@ -4,9 +4,11 @@ Drift X is a rowing game for Android. Row past cherry blossoms in Petal Bay or u
 
 ## Watch the trailer
 
-Listen for the island birds and glass bells in this 40-second preview, then see how Adaptive Journey responds to a simulated heart rate.
+Row through all five landscapes in 40 seconds. Listen for the wind and bells in Polar Sound. The music is tuned to A4 = 432 Hz.
 
-https://github.com/user-attachments/assets/50fe7c36-72b1-4a65-b826-755f3d0ac0fc
+https://github.com/user-attachments/assets/6ec81b72-648e-4f9d-bf26-6125c2260fad
+
+The trailer uses a simulated heart rate for Adaptive Journey. Harbor Lights is a preview of the next update.
 
 **[Download Drift X for Android](https://github.com/jcmcneal/drift-x-releases/releases/latest/download/Drift-X.apk)** · [Release notes and checksums](https://github.com/jcmcneal/drift-x-releases/releases/latest)
 
