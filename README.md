@@ -12,7 +12,22 @@ https://github.com/user-attachments/assets/50fe7c36-72b1-4a65-b826-755f3d0ac0fc
 
 ## Install with an AI agent
 
-Use an agent that can run commands on your computer. Leave the rower idle and connect its display with a USB data cable, or use an existing Wi-Fi debugging connection. If Android asks you to allow USB debugging, check that it’s your computer before you approve.
+Use an agent that can run commands on your computer. If your agent already has an authorized USB or Wi-Fi debugging connection, [skip to the prompt](#give-your-agent-the-install-prompt).
+
+### Enable USB debugging on the rower
+
+Your agent uses Android Debug Bridge (ADB) to install Drift X. The first time you connect, you’ll need to turn on **USB debugging** in **Developer options**. Leave the rower idle during setup.
+
+1. **Open Android Settings.** On Crew’s profile screen, tap the **gear** in the upper right. Under **System**, tap **Date & Time**. If you see a magnifying glass, tap it and search for **Build number**. You don’t need to change the clock.
+2. **Show Developer options.** Select **Build number** in the results. On the **About tablet** screen, tap **Build number** seven times. Enter your screen lock PIN if prompted. Crew’s **App build number** is a different setting.
+3. **Turn on USB debugging.** Search Android Settings for **Developer options** or go to **System → Advanced → Developer options**. Turn on **USB debugging** and confirm. Leave **OEM unlocking** off.
+4. **Connect your computer.** Use a USB data cable. When the display asks **Allow USB debugging?**, tap **Allow** only if you recognize the computer. The prompt may appear when your agent first connects.
+
+If you already have Drift X, tap **DRIFT X → Tablet settings → Android settings → About tablet**. Menus vary by display. If you can’t reach Android Settings, check your model’s instructions before continuing.
+
+You can turn USB debugging off after installation. Drift X doesn’t need it for rowing or in-app updates. [Android’s Developer options guide](https://developer.android.com/studio/debug/dev-options#enable) covers other menu layouts.
+
+### Give your agent the install prompt
 
 Copy this into your agent’s chat.
 
@@ -26,7 +41,7 @@ Ask before changing my Home app or enabling the Just Row overlay.
 Open the preview, leave it there and tell me what you verified.
 ```
 
-You can [read the steps your agent will follow](#installation-guide-for-agents). You can keep your current Home app and try the preview without granting accessibility access.
+[See the steps your agent will follow](#installation-guide-for-agents). You can keep your current Home app and try the preview without granting accessibility access.
 
 ## Your first row
 
@@ -67,7 +82,7 @@ Confirm the rower is idle. Keep the handle parked throughout setup. Don’t star
 
 Use [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) for `adb` and [SDK Build Tools](https://developer.android.com/tools/releases/build-tools) for `apksigner` and `aapt2`. The examples use Bash with these tools on PATH.
 
-Run `adb devices -l`. For Wi-Fi, use `adb connect HOST:PORT` only with an address the owner provides for an existing debugging connection. If no device appears, check the cable and ask the owner to enable **USB debugging** in **Developer options** on the display. If those settings are hidden, follow [Android’s setup instructions](https://developer.android.com/studio/debug/dev-options#enable). If ADB says `unauthorized`, wait for the owner to approve the prompt on the display.
+Run `adb devices -l`. For Wi-Fi, use `adb connect HOST:PORT` only with an address the owner provides for an existing debugging connection. If no device appears, check the data cable and walk the owner through [enabling USB debugging on the rower](#enable-usb-debugging-on-the-rower). If ADB says `unauthorized`, wait for the owner to approve the prompt on the display.
 
 Use only a rower listed with the status `device`. If the target is unclear, ask the owner. Set `serial` to its exact ADB serial and keep using `-s "$serial"` for every device command.
 
