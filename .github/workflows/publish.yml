@@ -1,0 +1,66 @@
+name: Verify and publish Drift X
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+      build:
+        description: Android build number
+        required: true
+      sha256:
+        description: SHA-256 of the signed APK
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'jcmcneal/drift-x-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+      CODE: ${{ inputs.build }}
+      DIGEST: ${{ inputs.sha256 }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the signed APK and publish the matching draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$CODE" =~ ^[1-9][0-9]{0,9}$ && "$DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo" --jq .visibility)" = public
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          releases=$(gh api "$repo/releases?per_page=100")
+          latest=$(jq '[.[] | select(.draft==false) | .assets[].label | capture("^Build (?<code>[0-9]+)$").code | tonumber] | max // 0' <<< "$releases")
+          test "$CODE" -gt "$latest"
+          draft=$(jq -ce --arg tag "$TAG" --arg sha "$GITHUB_SHA" '.[] | select(.draft and (.prerelease|not) and .tag_name==$tag and .target_commitish==$sha)' <<< "$releases")
+          id=$(jq -er .id <<< "$draft")
+          verify_asset() {
+            jq -e --arg digest "sha256:$DIGEST" --arg label "Build $CODE" --arg sha "$GITHUB_SHA" --arg tag "$TAG" '
+              .draft and (.prerelease|not) and .target_commitish==$sha and .tag_name==$tag and
+              (.assets|length)==1 and .assets[0].name=="Drift-X.apk" and .assets[0].label==$label and
+              .assets[0].state=="uploaded" and .assets[0].size<=(192*1024*1024) and .assets[0].digest==$digest
+            ' >/dev/null
+          }
+          verify_asset <<< "$draft"
+          asset=$(jq -er '.assets[0].id' <<< "$draft")
+          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$asset" > app.apk
+          echo "$DIGEST  app.apk" | sha256sum -c -
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          if [[ ! -x "$bt/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0"
+          fi
+          signer=$("$bt/apksigner" verify --min-sdk-version 29 --print-certs app.apk | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')
+          test "$signer" = "a4815a2723ec2c1339f5c556bb3ad0837ad1ac43f300e3232b4d713c93f68a14"
+          package=$("$bt/aapt2" dump badging app.apk | sed -n '1p')
+          [[ "$package" = "package: name='dev.driftx.live' versionCode='$CODE' versionName='${TAG#v}'"* ]]
+          gh api "$repo/releases/$id" | verify_asset
+          gh api -X PATCH "$repo/releases/$id" -F draft=false -f make_latest=true --jq .html_url
