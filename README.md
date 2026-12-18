@@ -12,6 +12,8 @@ The trailer uses a simulated heart rate for Adaptive Journey. Harbor Lights is a
 
 **[Download Drift X for Android](https://github.com/jcmcneal/drift-x-releases/releases/latest/download/Drift-X.apk)** · [Release notes and checksums](https://github.com/jcmcneal/drift-x-releases/releases/latest)
 
+For personal, noncommercial use. Please share the release link instead of rehosting the files. [Personal use license](LICENSE.md)
+
 ## On the water
 
 Row at your own pace or follow a guided course. Both courses have adjustable lengths from 5 to 60 minutes.
