@@ -2,6 +2,10 @@
 
 An independent Android rowing game. Explore five landscapes, collect boat styles and follow a guided journey at your own pace.
 
+## Watch the trailer
+
+Turn on sound for a 40-second tour of all five landscapes, their soundscapes and a heart rate guided row with simulated readings.
+
 **[Download Drift X for Android](https://github.com/jcmcneal/drift-x-releases/releases/latest/download/Drift-X.apk)** · [Release notes and checksums](https://github.com/jcmcneal/drift-x-releases/releases/latest)
 
 ## Getting started
