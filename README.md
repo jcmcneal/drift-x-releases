@@ -35,4 +35,6 @@ Earn one Stardust for every 15 metres rowed on these maps. Open **Collection** t
 
 ## Share feedback
 
-[Open a GitHub issue](https://github.com/jcmcneal/drift-x-releases/issues) with your device model, map, frame rate setting and steps to reproduce the problem. Issues are public. Please leave out personal workout data and account details.
+How smooth does Timber Landing look as you row? Does the way the boat glides between strokes look and feel natural? Does the camera keep the on-screen rower in sync with you?
+
+[Share your impressions on GitHub](https://github.com/jcmcneal/drift-x-releases/issues). Posts are public, so please leave out personal details.
