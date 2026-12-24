@@ -23,19 +23,9 @@ The preview and menus follow the device’s screen timeout. The display stays aw
 
 ## Switching apps
 
-The **Drift X return tab** is on by default. Tap the sculls and choose **Settings → All settings → Switch App**. If **Allow** appears, tap it and enable **Display over other apps** in Android. Press Back and pick an app. You can switch apps without granting this permission, but the tab will stay hidden. Drift X remembers if you turn the tab off.
+Leaving Drift X during a standalone row ends that row and stops camera tracking. Returning opens the preview. You can disable the optional return tab in **Settings → All settings → Switch App**.
 
-Drag the right-edge chevron up or down to move it. Tap it once, then tap **Return to Drift X**. It folds back after five seconds. Leaving Drift X stops camera tracking and ends the current row. Returning opens the preview.
-
-The tab appears only when you leave through **Switch App**. It disappears when Drift X returns or Android closes it. You can turn it off in the same menu.
-
-### Full-screen rowing overlay
-
-Choose your map and set up the camera in Drift X first. In **Switch App**, turn on **Full-screen rowing overlay** for this switch and open the other app. Start your workout there. Tap the edge tab and choose **Start overlay** to start camera tracking over that app. **Return to Drift X** opens the standalone preview instead.
-
-The overlay covers the other app’s controls and alerts. It cannot detect a pause or warning, change resistance or end the underlying workout. Tap **Show app** at the top right to uncover the app, pause Drift X and release the camera. Tap the tab and **Resume overlay** to continue. **End Drift X** ends only the Drift X row. Finish the other workout in its own app.
-
-Returning to the standalone preview, turning off the display or choosing **Close overlay** in the notification ends the overlay session.
+If Drift X covers another app, its controls and alerts may be hidden. Tap **Show app** to reveal them. Ending a Drift X row does not end a session in another app.
 
 ## Guided rows and Stardust
 
@@ -45,4 +35,4 @@ Earn one Stardust for every 15 metres rowed on these maps. Open **Collection** t
 
 ## Share feedback
 
-[Open a GitHub issue](https://github.com/jcmcneal/drift-x-releases/issues) with your device model, map, frame rate setting and steps to reproduce the problem. Mention whether you were rowing in Drift X alone or using the full-screen overlay. Issues are public. Please leave out personal workout data and account details.
+[Open a GitHub issue](https://github.com/jcmcneal/drift-x-releases/issues) with your device model, map, frame rate setting and steps to reproduce the problem. Issues are public. Please leave out personal workout data and account details.
