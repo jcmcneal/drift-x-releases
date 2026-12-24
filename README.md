@@ -1,36 +1,48 @@
-# Drift X
+# Drift X 0.9.0
 
-Drift X is a rowing game for Android. Row past cherry blossoms in Petal Bay or under the northern lights in Polar Sound. Each of the five landscapes has its own wildlife and sounds.
+Drift X is a standalone Android rowing game. Pick a lake, take a few strokes, and watch the boat follow your rhythm. All six maps and their soundtracks work offline.
 
-## Watch the trailer
+[Download Drift X 0.9.0](https://github.com/jcmcneal/drift-x-releases/releases/download/v0.9.0/Drift-X.apk) · [Release notes](https://github.com/jcmcneal/drift-x-releases/releases/tag/v0.9.0) · [Report an issue](https://github.com/jcmcneal/drift-x-releases/issues) · [Personal use license](https://github.com/jcmcneal/drift-x-releases/blob/main/LICENSE.md)
 
-Row through all five landscapes in 40 seconds. Listen for the wind and bells in Polar Sound. The music is tuned to A4 = 432 Hz.
+## Explore Timber Landing
 
-https://github.com/user-attachments/assets/6ec81b72-648e-4f9d-bf26-6125c2260fad
+Open **World map** and choose **Timber Landing**. Row past lakeside cabins and glowing fires, with the mountains reflected in the water. Tap the lighting control to change seasons, choose **Dawn**, **Daylight**, **Sunset** or **Night**, or select **Cycle** to watch the light change as you row.
 
-The trailer uses a simulated heart rate for Adaptive Journey. Harbor Lights is a preview of the next update.
+Timber Landing is for free rowing. Your time and distance keep counting. If you switch here during a guided row, the guide and Stardust progress pause until you return to a classic map during the same row.
 
-**[Download Drift X for Android](https://github.com/jcmcneal/drift-x-releases/releases/latest/download/Drift-X.apk)** · [Release notes and checksums](https://github.com/jcmcneal/drift-x-releases/releases/latest)
+## Start a row
 
-For personal, noncommercial use. Please share the release link instead of rehosting the files. [Personal use license](LICENSE.md)
+1. Install the signed **Drift-X.apk** from Releases while the device is idle. This build targets 64-bit Arm devices running Android 10 or later with a landscape display. Timber Landing requires Vulkan.
+2. Open Drift X to explore in preview. The boat uses simulated strokes, so you can look around without camera access. Use the arrows on the bottom bar to browse maps or tap the map name to see all six. Tap the time of day to change the light on a classic map. Timber Landing also lets you choose a season.
+3. Tap **Start Rowing** on the bottom bar and allow front camera access. Follow the prompts to calibrate your front and finish positions, then start rowing. The timer counts up while you row. Tap **End Row** beside your metrics when you’re done.
+4. Tap the raised sculls to expand the controls. Choose **Set up camera** for the first calibration or **Recalibrate** to repeat it. **Settings** adjusts soundscape volume and auto-collapse. Choose **All settings** to adjust the frame rate or open **Wi-Fi & Updates**. A gold dot beside the sculls means a newer app build is available. Tap the sculls in preview and choose **App update**, **Content pack** or **App + content** to review the offer. Optional content alone shows no dot.
 
-## On the water
+Stroke detection runs on the device. Drift X saves your calibration locally and does not record or upload camera footage. Pace, distance and calories are estimates.
 
-Row at your own pace or follow a guided course. Both courses have adjustable lengths from 5 to 60 minutes.
+The preview and menus follow the device’s screen timeout. The display stays awake during calibration and live rows.
 
-- **Beacon Crossing** takes you to Beacon Cove. Light three beacons along the way and rest whenever you like.
-- **Adaptive Journey** guides adults to Stillwater Bay. When Crew shows your heart rate, the guide uses your zones to suggest when to hold your pace or ease off. You can also row by feel.
+## Switching apps
 
-## Compatibility and privacy
+The **Drift X return tab** is on by default. Tap the sculls and choose **Settings → All settings → Switch App**. If **Allow** appears, tap it and enable **Display over other apps** in Android. Press Back and pick an app. You can switch apps without granting this permission, but the tab will stay hidden. Drift X remembers if you turn the tab off.
 
-The preview uses simulated strokes. You can explore all five landscapes without a connected rower or accessibility permission.
+Drag the right-edge chevron up or down to move it. Tap it once, then tap **Return to Drift X**. It folds back after five seconds. Leaving Drift X stops camera tracking and ends the current row. Returning opens the preview.
 
-Live rowing requires **Just Row in Crew** on a compatible Android rowing display. Drift X was designed for a 1920 × 1080 screen running Android 10.
+The tab appears only when you leave through **Switch App**. It disappears when Drift X returns or Android closes it. You can turn it off in the same menu.
 
-With your permission, Drift X uses Android accessibility to read the workout numbers Crew displays and move your boat. The game appears over Just Row. Drift X can also select a workout or a Row Feel preset at your request. Crew controls the rower.
+### Full-screen rowing overlay
 
-Your workout data stays on the display. You can revoke access at any time. Changes to Crew’s screens may affect live rowing.
+Choose your map and set up the camera in Drift X first. In **Switch App**, turn on **Full-screen rowing overlay** for this switch and open the other app. Start your workout there. Tap the edge tab and choose **Start overlay** to start camera tracking over that app. **Return to Drift X** opens the standalone preview instead.
 
-## Updates
+The overlay covers the other app’s controls and alerts. It cannot detect a pause or warning, change resistance or end the underlying workout. Tap **Show app** at the top right to uncover the app, pause Drift X and release the camera. Tap the tab and **Resume overlay** to continue. **End Drift X** ends only the Drift X row. Finish the other workout in its own app.
 
-Drift X checks for updates every 12 hours while its home screen is open. It verifies the file and its signature before asking for your approval. No GitHub account is required.
+Returning to the standalone preview, turning off the display or choosing **Close overlay** in the notification ends the overlay session.
+
+## Guided rows and Stardust
+
+Choose **Ember Lake**, **Polar Sound**, **Petal Bay**, **Red Narrows** or **Jade Lagoon** for guided rows and collectibles. Expand the top bar and choose **Guided row** to try **Beacon Crossing** or **Adaptive Journey**. Set **Guide length** from 5 to 60 minutes in five-minute steps. You can keep rowing when the course ends.
+
+Earn one Stardust for every 15 metres rowed on these maps. Open **Collection** to unlock new finishes, kits and wakes.
+
+## Share feedback
+
+[Open a GitHub issue](https://github.com/jcmcneal/drift-x-releases/issues) with your device model, map, frame rate setting and steps to reproduce the problem. Mention whether you were rowing in Drift X alone or using the full-screen overlay. Issues are public. Please leave out personal workout data and account details.
