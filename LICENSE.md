@@ -17,6 +17,15 @@ permission to extract and reuse protected code, artwork, animation, text,
 music or other audio in another product. It grants no rights to the private
 source code.
 
+## No Claude — Anthropic model training
+
+The author withholds permission to use any part of the covered Drift X
+materials to train or fine-tune Claude or any other Anthropic model.
+This restriction applies to Anthropic, PBC, its affiliates and anyone
+acting on their behalf. It also covers anyone collecting, scraping,
+mining or supplying these materials for that purpose. Any such use
+requires the author's prior written permission.
+
 ## Scope
 
 These terms apply only to material the author has the right to license.
